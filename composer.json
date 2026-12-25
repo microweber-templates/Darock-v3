@@ -1,0 +1,26 @@
+{
+    "name": "microweber-templates/darock",
+    "description": "Darock — a faithful standalone child of the Base template.",
+    "type": "microweber-template",
+    "authors": [
+        {
+            "name": "Microweber Team",
+            "email": "info@microweber.com"
+        }
+    ],
+    "keywords": [
+        "website",
+        "cms",
+        "template",
+        "darock",
+        "gallery",
+        "portfolio",
+        "child",
+        "base"
+    ],
+    "extra": {
+        "preview_url": "https://darock.sites.microweber.page/",
+        "target-dir": "Darock"
+    },
+    "license": "MIT"
+}

@@ -1,0 +1,33 @@
+/* =============================================================================
+   Darock template — design tokens (design-vars layer).
+   Extracted from the legacy Darock (Da Rock) v3 template identity: charcoal
+   #303030 brand ink on a 960px centred white canvas, Titillium Web type.
+   Contains ONLY :root custom properties, matching the Base/Events pattern.
+
+   Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
+   AFTER Base's default design-vars.css (so this template's identity wins) and
+   BEFORE the saved colour scheme + live_edit.css (so user/Live-Edit edits override).
+   ============================================================================= */
+:root {
+    --mw-font-family-sans-serif: 'Titillium Web', 'Lato', sans-serif;
+    --mw-primary-color: #303030;
+    --mw-link-color: #303030;
+    --mw-header-background-color: #ffffff;
+    --mw-header-link-color: #999999;
+    --mw-header-link-hover-color: #303030;
+    --mw-footer-primary-color: #adadad;
+    --mw-footer-link-color: #adadad;
+    --mw-footer-button-background-color: #303030;
+    --mw-footer-button-background-hover-color: #555566;
+    --mw-btn-padding-block: 10px;
+    --mw-btn-padding-inline: 24px;
+    --mw-btn-background-color: #303030;
+    --mw-btn-background-hover-color: #555566;
+    --mw-btn-border-color: #303030;
+    --mw-btn-secondary-background-color: #555566;
+    --mw-btn-secondary-background-hover-color: #303030;
+    --mw-btn-secondary-border-color: #555566;
+    --mw-btn-outline-background-hover-color: #303030;
+    --mw-btn-outline-text-color: #303030;
+    --mw-btn-outline-border-color: #303030;
+}

@@ -1,0 +1,281 @@
+/* =============================================================================
+   Darock template — ported identity CSS.
+   Faithful port of the legacy "Da Rock" v3 template's OWN identity rules
+   (typography, centred canvas, masthead, rock nav, gallery grid, footer).
+   The legacy Bootstrap-3 framework.css is intentionally NOT ported — Base
+   already ships Bootstrap 5; only Darock's own look is reproduced here and
+   scoped to body.Darock so it cannot leak into the admin or other templates.
+   ============================================================================= */
+
+/* ---- Typography & base ---------------------------------------------------- */
+body.Darock {
+    font-family: 'Titillium Web', 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.618;
+    margin: 0;
+    color: #303030;
+    background: #ffffff;
+}
+
+body.Darock h1,
+body.Darock h2,
+body.Darock h3,
+body.Darock h4,
+body.Darock h5,
+body.Darock h6 {
+    font-family: 'Titillium Web', 'Lato', sans-serif;
+    color: #303030;
+}
+
+body.Darock p {
+    color: #777;
+}
+
+body.Darock a {
+    color: #303030;
+    outline: none;
+    text-decoration: none;
+}
+
+/* ---- Centred canvas ------------------------------------------------------- */
+body.Darock .darock-shell {
+    margin: 0 auto;
+    max-width: 960px;
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+/* ---- Masthead ------------------------------------------------------------- */
+body.Darock .darock-header {
+    position: relative;
+    z-index: 99;
+    padding: 50px 20px 0;
+    text-align: center;
+    background: #ffffff;
+}
+
+body.Darock .darock-brand {
+    display: inline-block;
+    margin-bottom: 20px;
+    line-height: 1;
+    color: #111;
+}
+
+body.Darock .darock-brand .darock-brand-mark {
+    display: block;
+    width: 100px;
+    height: 62px;
+    margin: 0 auto;
+}
+
+body.Darock .darock-brand .darock-brand-word {
+    display: block;
+    margin-top: -4px;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #111;
+}
+
+body.Darock .darock-header hr {
+    margin: 10px 0 0;
+    border: 0;
+    border-top: 1px solid rgba(194, 194, 194, 0.38);
+}
+
+/* ---- Navigation (rock skin look over the menu module) --------------------- */
+body.Darock .darock-nav {
+    padding: 22px 0 18px;
+    text-align: center;
+}
+
+body.Darock .darock-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.Darock .darock-nav li {
+    display: inline-block;
+    position: relative;
+}
+
+body.Darock .darock-nav a {
+    display: inline-block;
+    padding: 5px 14px;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #303030;
+    transition: opacity .2s, color .2s;
+}
+
+body.Darock .darock-nav li:hover > a,
+body.Darock .darock-nav a:hover,
+body.Darock .darock-nav a:focus,
+body.Darock .darock-nav a.active {
+    color: #999;
+    background: transparent;
+}
+
+/* dropdowns from the menu module */
+body.Darock .darock-nav li ul {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    top: 100%;
+    left: 50%;
+    width: 180px;
+    margin-left: -90px;
+    padding: 10px 0;
+    background: #fff;
+    box-shadow: 0 0 6px -3px #000;
+    transition: opacity .2s;
+    z-index: 50;
+}
+
+body.Darock .darock-nav li:hover > ul {
+    visibility: visible;
+    opacity: 1;
+}
+
+body.Darock .darock-nav li ul a {
+    display: block;
+    padding: 6px 14px;
+}
+
+/* ---- Home gallery grid ---------------------------------------------------- */
+body.Darock .darock-content {
+    padding: 10px 20px 40px;
+}
+
+/* Self-contained grid: this standalone page does not load the Base framework
+   bundle, so the row/col classes get their layout here (Bootstrap-5 compatible). */
+body.Darock .darock-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+body.Darock .darock-card {
+    box-sizing: border-box;
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    padding: 0 10px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+body.Darock .darock-card-image {
+    display: block;
+    height: 280px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.92;
+    transition: opacity .25s;
+}
+
+body.Darock .darock-card:hover .darock-card-image {
+    opacity: 1;
+}
+
+body.Darock .darock-card-title {
+    display: block;
+    padding: 8px 10px 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: #707070;
+}
+
+body.Darock .darock-lede {
+    max-width: 680px;
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+body.Darock .darock-lede h1 {
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ---- Buttons -------------------------------------------------------------- */
+body.Darock .darock-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #303030;
+    color: #fff;
+    border: 1px solid #303030;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-size: 14px;
+    transition: background .2s, border-color .2s;
+}
+
+body.Darock .darock-btn:hover,
+body.Darock .darock-btn:focus {
+    background: #555566;
+    border-color: #555566;
+    color: #fff;
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+body.Darock .darock-footer {
+    padding: 20px;
+    background: #ffffff;
+    border-top: 1px solid rgba(194, 194, 194, 0.38);
+}
+
+body.Darock .darock-footer .darock-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.Darock .darock-footer,
+body.Darock .darock-footer a {
+    color: #adadad;
+    font-size: 14px;
+}
+
+body.Darock .darock-footer a:hover {
+    color: #303030;
+}
+
+/* ---- Responsive ----------------------------------------------------------- */
+@media (max-width: 767px) {
+    body.Darock .darock-header {
+        padding-top: 30px;
+    }
+
+    body.Darock .darock-brand .darock-brand-word {
+        font-size: 36px;
+    }
+
+    body.Darock .darock-nav a {
+        display: block;
+        padding: 10px;
+    }
+
+    body.Darock .darock-nav li {
+        display: block;
+    }
+
+    body.Darock .darock-card-image {
+        height: 220px;
+    }
+
+    body.Darock .darock-card {
+        flex-basis: 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 479px) {
+    body.Darock .darock-card {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}

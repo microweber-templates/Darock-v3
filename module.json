@@ -1,0 +1,11 @@
+{
+    "name": "Darock",
+    "alias": "darock",
+    "description": "Darock \u2014 a faithful standalone child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Darock\\Providers\\DarockTemplateServiceProvider"
+    ],
+    "files": []
+}
