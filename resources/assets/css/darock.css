@@ -1,20 +1,20 @@
 /* =============================================================================
-   Darock template — ported identity CSS.
-   Faithful port of the legacy "Da Rock" v3 template's OWN identity rules
-   (typography, centred canvas, masthead, rock nav, gallery grid, footer).
-   The legacy Bootstrap-3 framework.css is intentionally NOT ported — Base
-   already ships Bootstrap 5; only Darock's own look is reproduced here and
-   scoped to body.Darock so it cannot leak into the admin or other templates.
+   Darock template — identity styles (ported from the legacy Da Rock v1.2
+   template css/darock.css). Scoped under body.Darock so it never leaks into
+   the admin/Filament panels. Palette + fonts live in design-styles/design-vars.css.
+
+   Legacy identity: a minimal, centered, 960px white "canvas" masthead with a
+   centered logo, an uppercase centered nav, a fixed round cart pill and a thin
+   powered-by footer. Ink #303030, muted #999/#777, blue accent #317fc9.
    ============================================================================= */
 
-/* ---- Typography & base ---------------------------------------------------- */
 body.Darock {
-    font-family: 'Titillium Web', 'Lato', sans-serif;
     font-size: 15px;
+    font-weight: 400;
     line-height: 1.618;
-    margin: 0;
     color: #303030;
     background: #ffffff;
+    font-family: 'Titillium Web', 'Lato', sans-serif;
 }
 
 body.Darock h1,
@@ -27,99 +27,100 @@ body.Darock h6 {
     color: #303030;
 }
 
-body.Darock p {
-    color: #777;
-}
-
 body.Darock a {
     color: #303030;
     outline: none;
     text-decoration: none;
 }
 
-/* ---- Centred canvas ------------------------------------------------------- */
-body.Darock .darock-shell {
+body.Darock p {
+    color: #777777;
+}
+
+body.Darock img {
+    max-width: 100%;
+}
+
+/* ---- Shell -------------------------------------------------------------- */
+body.Darock #main-container {
     margin: 0 auto;
     max-width: 960px;
+    padding: 0;
     background: #ffffff;
-    min-height: 100vh;
 }
 
-/* ---- Masthead ------------------------------------------------------------- */
-body.Darock .darock-header {
+body.Darock #main-container > .container,
+body.Darock #header .container,
+body.Darock #footer .container {
+    max-width: none;
+    width: auto;
+}
+
+/* ---- Header masthead ---------------------------------------------------- */
+body.Darock #header {
+    margin-bottom: 0;
+    padding: 0;
     position: relative;
     z-index: 99;
-    padding: 50px 20px 0;
-    text-align: center;
-    background: #ffffff;
 }
 
-body.Darock .darock-brand {
-    display: inline-block;
+body.Darock #header .container {
+    padding: 50px 15px 15px;
+}
+
+body.Darock .darock-logo {
     margin-bottom: 20px;
-    line-height: 1;
-    color: #111;
 }
 
-body.Darock .darock-brand .darock-brand-mark {
-    display: block;
-    width: 100px;
-    height: 62px;
-    margin: 0 auto;
+body.Darock .darock-under-logo:empty {
+    display: none;
 }
 
-body.Darock .darock-brand .darock-brand-word {
-    display: block;
-    margin-top: -4px;
-    font-size: 46px;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: #111;
-}
-
-body.Darock .darock-header hr {
-    margin: 10px 0 0;
+body.Darock #header hr {
     border: 0;
-    border-top: 1px solid rgba(194, 194, 194, 0.38);
+    border-top: 1px solid #eaeaea;
+    margin: 20px auto;
+    max-width: 640px;
 }
 
-/* ---- Navigation (rock skin look over the menu module) --------------------- */
-body.Darock .darock-nav {
-    padding: 22px 0 18px;
+/* ---- Navigation (rock look applied to the default menu skin) ------------ */
+body.Darock #header-main-menu {
+    border: none;
     text-align: center;
 }
 
-body.Darock .darock-nav ul {
+body.Darock #header-main-menu ul {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-body.Darock .darock-nav li {
+body.Darock #header-main-menu li {
     display: inline-block;
     position: relative;
 }
 
-body.Darock .darock-nav a {
+body.Darock #header-main-menu li a {
     display: inline-block;
-    padding: 5px 14px;
+    padding: 5px 10px;
+    margin: 0 2px;
     font-size: 16px;
     text-transform: uppercase;
+    text-decoration: none;
+    color: #999999;
+    position: relative;
+}
+
+body.Darock #header-main-menu li:hover > a,
+body.Darock #header-main-menu li a.active,
+body.Darock #header-main-menu li a:hover,
+body.Darock #header-main-menu li a:focus {
+    background-color: transparent;
     color: #303030;
-    transition: opacity .2s, color .2s;
+    opacity: 0.85;
 }
 
-body.Darock .darock-nav li:hover > a,
-body.Darock .darock-nav a:hover,
-body.Darock .darock-nav a:focus,
-body.Darock .darock-nav a.active {
-    color: #999;
-    background: transparent;
-}
-
-/* dropdowns from the menu module */
-body.Darock .darock-nav li ul {
+body.Darock #header-main-menu li ul {
     position: absolute;
     visibility: hidden;
     opacity: 0;
@@ -127,155 +128,220 @@ body.Darock .darock-nav li ul {
     left: 50%;
     width: 180px;
     margin-left: -90px;
+    text-align: center;
     padding: 10px 0;
-    background: #fff;
+    background-color: #ffffff;
     box-shadow: 0 0 6px -3px #000;
-    transition: opacity .2s;
-    z-index: 50;
+    transition: opacity 0.15s ease;
+    z-index: 30;
 }
 
-body.Darock .darock-nav li:hover > ul {
+body.Darock #header-main-menu li:hover > ul {
     visibility: visible;
     opacity: 1;
 }
 
-body.Darock .darock-nav li ul a {
+body.Darock #header-main-menu li ul li,
+body.Darock #header-main-menu li ul a {
     display: block;
-    padding: 6px 14px;
 }
 
-/* ---- Home gallery grid ---------------------------------------------------- */
-body.Darock .darock-content {
-    padding: 10px 20px 40px;
-}
-
-/* Self-contained grid: this standalone page does not load the Base framework
-   bundle, so the row/col classes get their layout here (Bootstrap-5 compatible). */
-body.Darock .darock-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 -10px;
-}
-
-body.Darock .darock-card {
-    box-sizing: border-box;
-    flex: 0 0 33.3333%;
-    max-width: 33.3333%;
-    padding: 0 10px;
-    margin-bottom: 18px;
-    text-align: center;
-}
-
-body.Darock .darock-card-image {
-    display: block;
-    height: 280px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    opacity: 0.92;
-    transition: opacity .25s;
-}
-
-body.Darock .darock-card:hover .darock-card-image {
-    opacity: 1;
-}
-
-body.Darock .darock-card-title {
-    display: block;
-    padding: 8px 10px 0;
-    font-size: 13px;
-    font-weight: 400;
-    color: #707070;
-}
-
-body.Darock .darock-lede {
-    max-width: 680px;
-    margin: 0 auto 34px;
-    text-align: center;
-}
-
-body.Darock .darock-lede h1 {
-    font-weight: 300;
-    letter-spacing: 1px;
-}
-
-/* ---- Buttons -------------------------------------------------------------- */
-body.Darock .darock-btn {
+/* ---- Cart pill ---------------------------------------------------------- */
+body.Darock #header-cart {
+    color: #ffffff;
     display: inline-block;
-    padding: 10px 24px;
+    position: fixed;
+    right: 20px;
+    text-align: right;
+    top: 20px;
+    width: 170px;
+    z-index: 99;
+}
+
+body.Darock.mw-live-edit #header-cart {
+    top: 70px;
+}
+
+body.Darock #header-cart .cart-small {
     background: #303030;
-    color: #fff;
-    border: 1px solid #303030;
-    border-radius: 2px;
-    text-transform: uppercase;
-    font-size: 14px;
-    transition: background .2s, border-color .2s;
+    border-radius: 99px;
+    padding: 10px 20px;
 }
 
-body.Darock .darock-btn:hover,
-body.Darock .darock-btn:focus {
-    background: #555566;
-    border-color: #555566;
-    color: #fff;
+body.Darock #header-cart,
+body.Darock #header-cart * {
+    color: #ffffff;
 }
 
-/* ---- Footer --------------------------------------------------------------- */
-body.Darock .darock-footer {
-    padding: 20px;
-    background: #ffffff;
-    border-top: 1px solid rgba(194, 194, 194, 0.38);
+body.Darock .mw-cart-small-no-items {
+    display: none !important;
 }
 
-body.Darock .darock-footer .darock-footer-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
+/* ---- Mobile menu toggles ------------------------------------------------ */
+body.Darock #mobile-menu {
+    display: none;
+    width: 25px;
+    margin: 10px auto 0;
+    cursor: pointer;
 }
 
-body.Darock .darock-footer,
-body.Darock .darock-footer a {
-    color: #adadad;
-    font-size: 14px;
+body.Darock #mobile-menu span {
+    display: block;
+    height: 2px;
+    background-color: #303030;
+    margin-bottom: 4px;
 }
 
-body.Darock .darock-footer a:hover {
+body.Darock #mobile-menu:hover span {
+    background-color: #000000;
+}
+
+body.Darock #mobilemenuclose {
+    display: block;
+    opacity: 0;
+    transform: scale(0, 0);
+    transition: all 0.22s;
+    width: 36px;
+    height: 36px;
+    border-radius: 36px;
+    background-color: #707070;
+    color: #ffffff;
+    padding: 8px 0;
+    text-align: center;
+    visibility: hidden;
+    position: fixed;
+    z-index: 100;
+    top: 40px;
+    right: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 20px;
+}
+
+/* ---- Content ------------------------------------------------------------ */
+body.Darock #content-holder {
+    display: block;
+    min-height: 120px;
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+body.Darock #footer {
+    margin-top: 0;
+}
+
+body.Darock #footer .container {
+    padding: 20px 15px;
+}
+
+body.Darock #footer a,
+body.Darock #footer #copyright {
     color: #303030;
 }
 
-/* ---- Responsive ----------------------------------------------------------- */
-@media (max-width: 767px) {
-    body.Darock .darock-header {
-        padding-top: 30px;
+body.Darock .admin-login .mw-icon-mw {
+    font-size: 20px;
+    margin: -3px 7px 0 0;
+}
+
+/* ---- Buttons / forms accent (legacy #303030 ink, #317fc9 hover) --------- */
+body.Darock .btn-default,
+body.Darock .btn-action,
+body.Darock .mw-ui-btn-invert,
+body.Darock [class*='contact-form-template-'] input[type='submit'] {
+    background-color: #303030;
+    color: #ffffff;
+    border-color: #303030;
+}
+
+body.Darock .btn-default:hover,
+body.Darock .btn-action:hover,
+body.Darock [class*='contact-form-template-'] input[type='submit']:hover,
+body.Darock [class*='contact-form-template-'] input[type='submit']:focus {
+    background-color: #317fc9;
+    color: #ffffff;
+}
+
+body.Darock .mw-social-links a {
+    background-color: #303030;
+}
+
+body.Darock .mw-social-links a span {
+    color: #ffffff !important;
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width: 768px) {
+    body.Darock #header .container {
+        padding: 30px 15px 10px;
     }
 
-    body.Darock .darock-brand .darock-brand-word {
-        font-size: 36px;
+    body.Darock #mobile-menu {
+        display: block;
     }
 
-    body.Darock .darock-nav a {
+    body.Darock #header-main-menu {
+        transition: all 0.22s;
+        box-shadow: 0 0 6px -3px #000;
+        margin: 0 !important;
+        padding: 0;
+        position: fixed;
+        background-color: #ffffff;
+        left: 30px;
+        right: 30px;
+        top: 100%;
+        opacity: 0;
+        overflow: auto;
+        transform: scale(0, 0);
+        z-index: 101;
+    }
+
+    body.Darock #header-main-menu li,
+    body.Darock #header-main-menu li ul {
+        display: block !important;
+        position: static !important;
+        visibility: visible;
+        opacity: 1;
+        box-shadow: none;
+        float: none;
+        margin: 0 auto;
+        width: auto;
+    }
+
+    body.Darock #header-main-menu a {
         display: block;
         padding: 10px;
     }
 
-    body.Darock .darock-nav li {
-        display: block;
+    body.Darock.mobile-visible {
+        overflow: hidden;
     }
 
-    body.Darock .darock-card-image {
-        height: 220px;
+    body.Darock.mobile-visible #header-main-menu {
+        margin: 50px auto;
+        padding: 20px 0;
+        top: 30px;
+        bottom: 30px;
+        opacity: 1;
+        transform: scale(1, 1);
     }
 
-    body.Darock .darock-card {
-        flex-basis: 50%;
-        max-width: 50%;
+    body.Darock.mobile-visible #mobilemenuclose {
+        visibility: visible;
+        opacity: 1;
+        transform: scale(1, 1);
     }
-}
 
-@media (max-width: 479px) {
-    body.Darock .darock-card {
-        flex-basis: 100%;
-        max-width: 100%;
+    body.Darock #header-cart {
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        text-align: right;
+    }
+
+    body.Darock #header-cart .cart-small {
+        border-radius: 0;
+        padding: 5px 10px;
+        overflow: hidden;
     }
 }
